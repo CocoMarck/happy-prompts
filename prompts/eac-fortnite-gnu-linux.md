@@ -15,6 +15,12 @@ Según [articulo linux setup easy ac](https://www.easy.ac/support/articles#linux
 7. Dale prioridad a que el primer paso sea crear la sesión en mi gestor de inicio (crear sesión especial, es lo bastante safe), después lo demás.
 
 # Información de HW y SW.
+Kernels disponibles `ls -1 /boot/vmlinuz*`:
+```
+/boot/vmlinuz-6.12.117+deb13-amd64
+/boot/vmlinuz-6.12.121+deb13-amd64
+```
+
 Fastfetch command and output:
 ```bash
 fastfetch -s os:kernel:de:wm:cpu:gpu:memory:disk:display --logo none
