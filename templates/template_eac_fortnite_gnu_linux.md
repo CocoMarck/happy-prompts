@@ -25,7 +25,10 @@ $kernels
 $fastfetch
 ```
 
-Pa salir de dudas de firmas locas `$cmd_firmas_locas`:
+Pa salir de dudas de firmas locas:
+```
+$cmd_firmas_locas
+```
 ```
 $firmas_locas
 ```
@@ -71,6 +74,36 @@ $startup_parameters
 `$cmd_loaded_modules`
 ```
 $loaded_modules
+```
+
+#### 7. UEFI y Secure Boot
+```bash
+$cmd_uefi_secure_boot
+```
+```
+$uefi_secure_boot
+```
+
+#### 8. TPM y Measured Boot
+```bash
+$cmd_tpm_measured_boot
+```
+```
+$tpm_measured_boot
+```
+
+#### 9. Requisitos de kernel (lockdown/kexec/LSM/IOMMU)
+```bash
+$cmd_kernel_requirements
+```
+```
+$kernel_requirements
+```
+
+#### 10. Llaves MOK enrolladas
+`$cmd_mok_keys`
+```
+$mok_keys
 ```
 
 ---
