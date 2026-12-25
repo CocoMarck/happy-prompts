@@ -101,6 +101,33 @@ find /sys/kernel/iommu_groups/ -maxdepth 1 -type d 2>/dev/null | wc -l
 '
 export cmd_mok_keys="sudo mokutil --list-enrolled 2>&1"
 
+export cmd_cat_grub="sudo cat /boot/grub/grub.cfg"
+
+export cmd_current_boot_image="cat /proc/cmdline"
+
+# -------- Usage
+usage() {
+    cat <<'USAGE'
+Uso: eac_fortnite_gnu_linux.sh [opciones]
+    -o ARCHIVO  Escribe el archivo
+    -h          Esta ayuda
+
+Ejemplos:
+    ./eac_fortnite_gnu_linu.sh -o ./salida.md
+
+USAGE
+}
+
+
+# ------------ args
+while getopts o:h flag
+do
+    case "$flag" in
+        o) output=${OPTARG};;
+        h) usage; exit 0;;
+        ?) usage >&2; exit 1;;
+    esac
+done
 
 # Variables outputs
 echo "Recolectando kernels..."
@@ -129,30 +156,10 @@ echo "Recolectando requisitos kernel..."
 export kernel_requirements="$(eval "$cmd_kernel_requirements")"
 echo "Recolectando llaves MOK..."
 export mok_keys="$(eval "$cmd_mok_keys")"
-
-# -------- Usage
-usage() {
-    cat <<'USAGE'
-Uso: eac_fortnite_gnu_linux.sh [opciones]
-    -o ARCHIVO  Escribe el archivo
-    -h          Esta ayuda
-
-Ejemplos:
-    ./eac_fortnite_gnu_linu.sh -o ./salida.md
-
-USAGE
-}
-
-
-# ------------ args
-while getopts o:h flag
-do
-    case "$flag" in
-        o) output=${OPTARG};;
-        h) usage; exit 0;;
-        ?) usage >&2; exit 1;;
-    esac
-done
+echo "Recolectando estado actual de grub cfg"
+export cat_grub="$(eval "$cmd_cat_grub")"
+echo "Recolectando boot image actual"
+export current_boot_image="$(eval "$cmd_current_boot_image")"
 
 # Emit prompt
 emit_prompt "$template" "$output"

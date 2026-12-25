@@ -108,4 +108,17 @@ $mok_keys
 
 ---
 
+#### 11. Estado actual de grub
+`$cmd_cat_grub`
+```conf
+$cat_grub
+```
+
+`$cmd_current_boot_image`
+```
+$current_boot_image
+```
+
+---
+
 > Notas finales, si no se ve output, es porque algun package no tengo jejej, capaz hasta sale el "no existe esa madre" como output.

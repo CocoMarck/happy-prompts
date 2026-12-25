@@ -29,9 +29,9 @@ DE: KDE Plasma 6.3.6
 WM: KWin (Wayland)
 CPU: AMD Ryzen 5 3500X (6) @ 4.12 GHz
 GPU: AMD Radeon RX 6400 [Discrete]
-Memory: 2.96 GiB / 15.55 GiB (19%)
-Disk (/): 211.58 GiB / 271.53 GiB (78%) - ext4
-Disk (/media/public/500gb-games-ext4): 375.47 GiB / 593.33 GiB (63%) - ext4
+Memory: 5.83 GiB / 15.55 GiB (37%)
+Disk (/): 214.05 GiB / 271.53 GiB (79%) - ext4
+Disk (/media/public/500gb-games-ext4): 403.79 GiB / 593.33 GiB (68%) - ext4
 Disk (/media/public/SSD-256): 187.58 GiB / 238.46 GiB (79%) - exfat
 Display (MSI MP223): 1920x1080 @ 100 Hz in 21" [External]
 ```
@@ -146,7 +146,7 @@ image signature certificates:
 v4l2loopback/0.15.0: added
 === LOADED EXTERNAL MODULES ===
 Module                  Size  Used by
-ccm                    20480  6
+ccm                    20480  9
 snd_seq_dummy          12288  0
 snd_hrtimer            12288  1
 snd_seq               110592  7 snd_seq_dummy
@@ -167,19 +167,19 @@ nf_defrag_ipv4         12288  1 nf_conntrack
 bridge                393216  1 br_netfilter
 stp                    12288  1 bridge
 llc                    16384  2 bridge,stp
+exfat                 110592  1
 nf_tables             368640  88 nft_compat,nft_masq,nft_chain_nat
 uhid                   20480  1
-rfcomm                106496  6
+rfcomm                106496  18
 cmac                   12288  3
 algif_hash             12288  1
 algif_skcipher         12288  1
 af_alg                 36864  6 algif_hash,algif_skcipher
 overlay               217088  0
-ntfs3                 315392  0
 at24                   28672  0
 ee1004                 16384  0
 spd5118                12288  0
-exfat                 110592  1
+ntfs3                 315392  0
 bnep                   36864  2
 binfmt_misc            28672  1
 nls_ascii              12288  1
@@ -190,55 +190,55 @@ intel_rapl_msr         20480  0
 intel_rapl_common      53248  1 intel_rapl_msr
 edac_mce_amd           28672  0
 kvm_amd               221184  0
+iwlmvm                651264  0
 kvm                  1409024  1 kvm_amd
 snd_hda_codec_realtek   225280  1
 snd_hda_codec_generic   114688  1 snd_hda_codec_realtek
-iwlmvm                651264  0
 snd_hda_scodec_component    20480  1 snd_hda_codec_realtek
 snd_hda_codec_hdmi     98304  1
 irqbypass              12288  1 kvm
 snd_hda_intel          61440  2
 crct10dif_pclmul       12288  1
-snd_intel_dspcfg       40960  1 snd_hda_intel
-snd_usb_audio         520192  1
-ghash_clmulni_intel    16384  0
 mac80211             1458176  1 iwlmvm
-snd_intel_sdw_acpi     16384  1 snd_intel_dspcfg
-snd_usbmidi_lib        53248  1 snd_usb_audio
+snd_usb_audio         520192  1
 btusb                  81920  0
-sha512_ssse3           53248  0
-snd_hda_codec         217088  4 snd_hda_codec_generic,snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec_realtek
-snd_rawmidi            53248  1 snd_usbmidi_lib
+snd_intel_dspcfg       40960  1 snd_hda_intel
+ghash_clmulni_intel    16384  0
 btrtl                  36864  1 btusb
+snd_usbmidi_lib        53248  1 snd_usb_audio
+snd_intel_sdw_acpi     16384  1 snd_intel_dspcfg
+sha512_ssse3           53248  0
 libarc4                12288  1 mac80211
+btintel                69632  1 btusb
+snd_rawmidi            53248  1 snd_usbmidi_lib
+snd_hda_codec         217088  4 snd_hda_codec_generic,snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec_realtek
 sha256_ssse3           32768  0
+btbcm                  24576  1 btusb
 snd_seq_device         16384  2 snd_seq,snd_rawmidi
 snd_hda_core          147456  5 snd_hda_codec_generic,snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec,snd_hda_codec_realtek
-btintel                69632  1 btusb
 sha1_ssse3             32768  0
+iwlwifi               581632  1 iwlmvm
+btmtk                  32768  1 btusb
 mc                     94208  1 snd_usb_audio
 snd_hwdep              20480  2 snd_usb_audio,snd_hda_codec
-iwlwifi               581632  1 iwlmvm
-btbcm                  24576  1 btusb
-aesni_intel           122880  8
-snd_pcm               188416  5 snd_hda_codec_hdmi,snd_hda_intel,snd_usb_audio,snd_hda_codec,snd_hda_core
-btmtk                  32768  1 btusb
+aesni_intel           122880  10
+bluetooth            1114112  44 btrtl,btmtk,btintel,btbcm,bnep,btusb,rfcomm
 gf128mul               16384  1 aesni_intel
-snd_timer              53248  3 snd_seq,snd_hrtimer,snd_pcm
-crypto_simd            16384  1 aesni_intel
-bluetooth            1114112  34 btrtl,btmtk,btintel,btbcm,bnep,btusb,rfcomm
+snd_pcm               188416  5 snd_hda_codec_hdmi,snd_hda_intel,snd_usb_audio,snd_hda_codec,snd_hda_core
 cfg80211             1404928  3 iwlmvm,iwlwifi,mac80211
-snd                   155648  21 snd_hda_codec_generic,snd_seq,snd_seq_device,snd_hda_codec_hdmi,snd_hwdep,snd_hda_intel,snd_usb_audio,snd_usbmidi_lib,snd_hda_codec,snd_hda_codec_realtek,snd_timer,snd_pcm,snd_rawmidi
+crypto_simd            16384  1 aesni_intel
+snd_timer              53248  3 snd_seq,snd_hrtimer,snd_pcm
 cryptd                 28672  3 crypto_simd,ghash_clmulni_intel
-rapl                   20480  0
-pcspkr                 12288  0
+snd                   155648  21 snd_hda_codec_generic,snd_seq,snd_seq_device,snd_hda_codec_hdmi,snd_hwdep,snd_hda_intel,snd_usb_audio,snd_usbmidi_lib,snd_hda_codec,snd_hda_codec_realtek,snd_timer,snd_pcm,snd_rawmidi
+ecdh_generic           16384  2 bluetooth
 wmi_bmof               12288  0
 gigabyte_wmi           12288  0
-ecdh_generic           16384  2 bluetooth
+rapl                   20480  0
+pcspkr                 12288  0
 soundcore              16384  1 snd
+rfkill                 40960  9 iwlmvm,bluetooth,cfg80211
 k10temp                12288  0
 ccp                   163840  1 kvm_amd
-rfkill                 40960  9 iwlmvm,bluetooth,cfg80211
 joydev                 24576  0
 sg                     45056  0
 evdev                  28672  14
@@ -275,49 +275,49 @@ raid0                  28672  0
 md_mod                233472  4 raid1,raid10,raid0,raid456
 bochs                  16384  0
 drm_vram_helper        28672  1 bochs
-amdgpu              14516224  43
+amdgpu              14516224  60
 drm_buddy              12288  1 amdgpu
 amdxcp                 12288  1 amdgpu
 drm_exec               12288  1 amdgpu
 gpu_sched              65536  1 amdgpu
-hid_generic            12288  0
 video                  81920  1 amdgpu
 i2c_algo_bit           16384  1 amdgpu
 drm_suballoc_helper    12288  1 amdgpu
 drm_display_helper    274432  1 amdgpu
-usbhid                 77824  0
+hid_generic            12288  0
 cec                    69632  1 drm_display_helper
+usbhid                 77824  0
 rc_core                73728  1 cec
 hid                   262144  3 usbhid,hid_generic,uhid
 sd_mod                 81920  2
 drm_ttm_helper         16384  4 bochs,drm_vram_helper,amdgpu
 ttm                   102400  3 drm_vram_helper,amdgpu,drm_ttm_helper
 ahci                   53248  2
-drm_kms_helper        253952  5 bochs,drm_vram_helper,drm_display_helper,amdgpu,drm_ttm_helper
 r8169                 126976  0
-libahci                61440  1 ahci
-xhci_pci               24576  0
 sp5100_tco             20480  0
-libata                471040  2 libahci,ahci
-realtek                49152  1
-xhci_hcd              364544  1 xhci_pci
-nvme                   61440  2
-drm                   774144  31 gpu_sched,drm_kms_helper,drm_exec,bochs,drm_vram_helper,drm_suballoc_helper,drm_display_helper,drm_buddy,amdgpu,drm_ttm_helper,ttm,amdxcp
+xhci_pci               24576  0
+libahci                61440  1 ahci
+drm_kms_helper        253952  5 bochs,drm_vram_helper,drm_display_helper,amdgpu,drm_ttm_helper
 watchdog               49152  1 sp5100_tco
+xhci_hcd              364544  1 xhci_pci
+realtek                49152  1
+nvme                   61440  2
 crc32_pclmul           12288  0
+i2c_piix4              28672  0
+libata                471040  2 libahci,ahci
+drm                   774144  37 gpu_sched,drm_kms_helper,drm_exec,bochs,drm_vram_helper,drm_suballoc_helper,drm_display_helper,drm_buddy,amdgpu,drm_ttm_helper,ttm,amdxcp
 mdio_devres            12288  1 r8169
+usbcore               413696  7 xhci_hcd,snd_usb_audio,usbhid,snd_usbmidi_lib,btmtk,btusb,xhci_pci
 scsi_mod              331776  3 sd_mod,libata,sg
 nvme_core             225280  3 nvme
-i2c_piix4              28672  0
-usbcore               413696  7 xhci_hcd,snd_usb_audio,usbhid,snd_usbmidi_lib,btmtk,btusb,xhci_pci
 gpio_amdpt             16384  0
 crc32c_intel           16384  5
+i2c_smbus              16384  1 i2c_piix4
 crc16                  12288  3 bluetooth,amdgpu,ext4
 libphy                237568  3 r8169,mdio_devres,realtek
-scsi_common            16384  4 scsi_mod,sd_mod,libata,sg
-i2c_smbus              16384  1 i2c_piix4
-nvme_auth              24576  1 nvme_core
 usb_common             16384  2 xhci_hcd,usbcore
+scsi_common            16384  4 scsi_mod,sd_mod,libata,sg
+nvme_auth              24576  1 nvme_core
 wmi                    28672  3 video,gigabyte_wmi,wmi_bmof
 gpio_generic           20480  1 gpio_amdpt
 button                 24576  0
@@ -435,10 +435,10 @@ Núcleo(s) por «socket»:                   6
 «Socket(s)»:                              1
 Revisión:                                 0
 Aumento de frecuencia:                    activada
-CPU(s) factor de escala MHz:              93%
+CPU(s) factor de escala MHz:              92%
 CPU MHz máx.:                             4120.0000
 CPU MHz mín.:                             550.0000
-BogoMIPS:                                 7186.77
+BogoMIPS:                                 7187.25
 Indicadores:                              fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr rdpru wbnoinvd arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip rdpid overflow_recov succor smca sev sev_es
 Virtualización:                           AMD-V
 Caché L1d:                                192 KiB (6 instancias)
@@ -478,8 +478,8 @@ ls -la /dev/tpm* 2>/dev/null || echo "Sin dispositivo /dev/tpm*"
 ```
 Modo: UEFI
 SecureBoot enabled
-crw-rw---- 1 tss root  10,   224 dic 25 04:45 /dev/tpm0
-crw-rw---- 1 tss tss  253, 65536 dic 25 04:45 /dev/tpmrm0
+crw-rw---- 1 tss root  10,   224 dic 25 15:17 /dev/tpm0
+crw-rw---- 1 tss tss  253, 65536 dic 25 15:17 /dev/tpmrm0
 ```
 
 #### 4. Estado de IOMMU en el kernel y grupos IOMMU
@@ -490,26 +490,26 @@ find /sys/kernel/iommu_groups/ -maxdepth 1 2>/dev/null | wc -l
 
 ```
 ```
-[    0.000000] Linux version 6.12.121+deb13-amd64 (debian-kernel@lists.debian.org) (x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT_DYNAMIC Debian 6.12.121-1 (2026-12-06)
-[    0.000000] Command line: BOOT_IMAGE=/boot/vmlinuz-6.12.121+deb13-amd64 root=UUID=885ee902-46eb-4cff-a3f3-dc5524d87d5c ro quiet splash lockdown=integrity amd_iommu=on iommu.passthrough=0 sysctl.kernel.kexec_load_disabled=1
-[    0.000000] BIOS-provided physical RAM map:
-[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff] usable
-[    0.000000] BIOS-e820: [mem 0x00000000000a0000-0x00000000000fffff] reserved
-[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x0000000009ccefff] usable
-[    0.000000] BIOS-e820: [mem 0x0000000009ccf000-0x0000000009ffffff] reserved
-[    0.000000] BIOS-e820: [mem 0x000000000a000000-0x000000000a1fffff] usable
-[    0.000000] BIOS-e820: [mem 0x000000000a200000-0x000000000a210fff] ACPI NVS
-[    0.000000] BIOS-e820: [mem 0x000000000a211000-0x000000000affffff] usable
-[    0.000000] BIOS-e820: [mem 0x000000000b000000-0x000000000b01ffff] reserved
-[    0.000000] BIOS-e820: [mem 0x000000000b020000-0x00000000baf86fff] usable
-[    0.000000] BIOS-e820: [mem 0x00000000baf87000-0x00000000bc68dfff] reserved
-[    0.000000] BIOS-e820: [mem 0x00000000bc68e000-0x00000000bc7f8fff] ACPI data
-[    0.000000] BIOS-e820: [mem 0x00000000bc7f9000-0x00000000bced3fff] ACPI NVS
-[    0.000000] BIOS-e820: [mem 0x00000000bced4000-0x00000000bdbfefff] reserved
-[    0.000000] BIOS-e820: [mem 0x00000000bdbff000-0x00000000beffffff] usable
-[    0.000000] BIOS-e820: [mem 0x00000000bf000000-0x00000000bfffffff] reserved
-[    0.000000] BIOS-e820: [mem 0x00000000f0000000-0x00000000f7ffffff] reserved
-[    0.000000] BIOS-e820: [mem 0x00000000fd200000-0x00000000fd2fffff] reserved
+[  801.471151] usb 1-2: input irq status -75 received
+[  801.479150] usb 1-2: input irq status -75 received
+[  801.487150] usb 1-2: input irq status -75 received
+[  801.495150] usb 1-2: input irq status -75 received
+[  801.503149] usb 1-2: input irq status -75 received
+[  801.511149] usb 1-2: input irq status -75 received
+[  801.519148] usb 1-2: input irq status -75 received
+[  801.527148] usb 1-2: input irq status -75 received
+[  801.535140] usb 1-2: input irq status -75 received
+[  801.543148] usb 1-2: input irq status -75 received
+[  801.551147] usb 1-2: input irq status -75 received
+[  801.559147] usb 1-2: input irq status -75 received
+[  801.567147] usb 1-2: input irq status -75 received
+[  801.575146] usb 1-2: input irq status -75 received
+[  801.583147] usb 1-2: input irq status -75 received
+[  801.591146] usb 1-2: input irq status -75 received
+[  801.599145] usb 1-2: input irq status -75 received
+[  801.607145] usb 1-2: input irq status -75 received
+[  801.615145] usb 1-2: input irq status -75 received
+[  801.623144] usb 1-2: input irq status -75 received
 26
 ```
 
@@ -523,7 +523,7 @@ cat /sys/kernel/security/lsm 2>/dev/null || echo "lsm no expuesto"
 
 ```
 ```
-BOOT_IMAGE=/boot/vmlinuz-6.12.121+deb13-amd64 root=UUID=885ee902-46eb-4cff-a3f3-dc5524d87d5c ro quiet splash lockdown=integrity amd_iommu=on iommu.passthrough=0 sysctl.kernel.kexec_load_disabled=1
+BOOT_IMAGE=/boot/vmlinuz-6.12.121+deb13-amd64 root=UUID=885ee902-46eb-4cff-a3f3-dc5524d87d5c ro quiet splash lockdown=integrity amd_iommu=on intel_iommu=on iommu.passthrough=0 sysctl.kernel.kexec_load_disabled=1
 none [integrity] confidentiality
 1
 lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
@@ -583,8 +583,8 @@ sudo tpm2_pcrread sha256:0,2,4,7,14 2>&1
 ```
 ```
 === TPM ===
-crw-rw---- 1 tss root  10,   224 dic 25 04:45 /dev/tpm0
-crw-rw---- 1 tss tss  253, 65536 dic 25 04:45 /dev/tpmrm0
+crw-rw---- 1 tss root  10,   224 dic 25 15:17 /dev/tpm0
+crw-rw---- 1 tss tss  253, 65536 dic 25 15:17 /dev/tpmrm0
 TPM2_PT_FAMILY_INDICATOR:
   raw: 0x322E3000
   value: "2.0"
@@ -713,7 +713,7 @@ find /sys/kernel/iommu_groups/ -maxdepth 1 -type d 2>/dev/null | wc -l
 ```
 ```
 === KERNEL REQUIREMENTS ===
-BOOT_IMAGE=/boot/vmlinuz-6.12.121+deb13-amd64 root=UUID=885ee902-46eb-4cff-a3f3-dc5524d87d5c ro quiet splash lockdown=integrity amd_iommu=on iommu.passthrough=0 sysctl.kernel.kexec_load_disabled=1
+BOOT_IMAGE=/boot/vmlinuz-6.12.121+deb13-amd64 root=UUID=885ee902-46eb-4cff-a3f3-dc5524d87d5c ro quiet splash lockdown=integrity amd_iommu=on intel_iommu=on iommu.passthrough=0 sysctl.kernel.kexec_load_disabled=1
 none [integrity] confidentiality
 1
 lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm=== IOMMU ===
@@ -792,6 +792,253 @@ Certificate:
         5f:38:46:84:0c:06:9c:cf:72:93:62:18:ee:5c:98:d6:b3:7d:
         06:25:39:95:df:4e:60:76:b0:06:7b:08:b0:6e:e3:64:9f:21:
         56:ad:39:0f
+```
+
+---
+
+#### 11. Estado actual de grub
+`sudo cat /boot/grub/grub.cfg`
+```conf
+#
+# DO NOT EDIT THIS FILE
+#
+# It is automatically generated by grub-mkconfig using templates
+# from /etc/grub.d and settings from /etc/default/grub
+#
+
+### BEGIN /etc/grub.d/00_header ###
+if [ -s $prefix/grubenv ]; then
+  set have_grubenv=true
+  load_env
+fi
+if [ "${next_entry}" ] ; then
+   set default="${next_entry}"
+   set next_entry=
+   save_env next_entry
+   set boot_once=true
+else
+   set default="0"
+fi
+
+if [ x"${feature_menuentry_id}" = xy ]; then
+  menuentry_id_option="--id"
+else
+  menuentry_id_option=""
+fi
+
+export menuentry_id_option
+
+if [ "${prev_saved_entry}" ]; then
+  set saved_entry="${prev_saved_entry}"
+  save_env saved_entry
+  set prev_saved_entry=
+  save_env prev_saved_entry
+  set boot_once=true
+fi
+
+function savedefault {
+  if [ -z "${boot_once}" ]; then
+    saved_entry="${chosen}"
+    save_env saved_entry
+  fi
+}
+function load_video {
+  if [ x$feature_all_video_module = xy ]; then
+    insmod all_video
+  else
+    insmod efi_gop
+    insmod efi_uga
+    insmod ieee1275_fb
+    insmod vbe
+    insmod vga
+    insmod video_bochs
+    insmod video_cirrus
+  fi
+}
+
+if [ x$feature_default_font_path = xy ] ; then
+   font=unicode
+else
+insmod part_gpt
+insmod ext2
+search --no-floppy --fs-uuid --set=root 885ee902-46eb-4cff-a3f3-dc5524d87d5c
+    font="/usr/share/grub/unicode.pf2"
+fi
+
+if loadfont $font ; then
+  set gfxmode=auto
+  load_video
+  insmod gfxterm
+  set locale_dir=$prefix/locale
+  set lang=es_MX
+  insmod gettext
+fi
+terminal_output gfxterm
+insmod part_gpt
+insmod ext2
+search --no-floppy --fs-uuid --set=root 885ee902-46eb-4cff-a3f3-dc5524d87d5c
+insmod png
+background_image -m stretch /usr/share/images/background-user/ai-chease3.png
+if [ "${recordfail}" = 1 ] ; then
+  set timeout=30
+else
+  if [ x$feature_timeout_style = xy ] ; then
+    set timeout_style=menu
+    set timeout=10
+  # Fallback normal timeout code in case the timeout_style feature is
+  # unavailable.
+  else
+    set timeout=10
+  fi
+fi
+### END /etc/grub.d/00_header ###
+
+### BEGIN /etc/grub.d/05_debian_theme ###
+insmod part_gpt
+insmod ext2
+search --no-floppy --fs-uuid --set=root 885ee902-46eb-4cff-a3f3-dc5524d87d5c
+insmod png
+if background_image /usr/share/images/background-user/ai-chease3.png; then
+  true
+else
+  set menu_color_normal=cyan/blue
+  set menu_color_highlight=white/blue
+fi
+### END /etc/grub.d/05_debian_theme ###
+
+### BEGIN /etc/grub.d/10_linux ###
+function gfxmode {
+	set gfxpayload="${1}"
+}
+set linux_gfx_mode=
+export linux_gfx_mode
+menuentry 'Debian GNU/Linux' --class debian --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-885ee902-46eb-4cff-a3f3-dc5524d87d5c' {
+	load_video
+	insmod gzio
+	if [ x$grub_platform = xxen ]; then insmod xzio; insmod lzopio; fi
+	insmod part_gpt
+	insmod ext2
+	search --no-floppy --fs-uuid --set=root 885ee902-46eb-4cff-a3f3-dc5524d87d5c
+	echo	'Loading Linux 6.12.121+deb13-amd64 ...'
+	linux	/boot/vmlinuz-6.12.121+deb13-amd64 root=UUID=885ee902-46eb-4cff-a3f3-dc5524d87d5c ro  quiet splash
+	echo	'Loading initial ramdisk ...'
+	initrd	/boot/initrd.img-6.12.121+deb13-amd64
+}
+submenu 'Advanced options for Debian GNU/Linux' $menuentry_id_option 'gnulinux-advanced-885ee902-46eb-4cff-a3f3-dc5524d87d5c' {
+	menuentry 'Debian GNU/Linux, with Linux 6.12.121+deb13-amd64' --class debian --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-6.12.121+deb13-amd64-advanced-885ee902-46eb-4cff-a3f3-dc5524d87d5c' {
+		load_video
+		insmod gzio
+		if [ x$grub_platform = xxen ]; then insmod xzio; insmod lzopio; fi
+		insmod part_gpt
+		insmod ext2
+		search --no-floppy --fs-uuid --set=root 885ee902-46eb-4cff-a3f3-dc5524d87d5c
+		echo	'Loading Linux 6.12.121+deb13-amd64 ...'
+		linux	/boot/vmlinuz-6.12.121+deb13-amd64 root=UUID=885ee902-46eb-4cff-a3f3-dc5524d87d5c ro  quiet splash
+		echo	'Loading initial ramdisk ...'
+		initrd	/boot/initrd.img-6.12.121+deb13-amd64
+	}
+	menuentry 'Debian GNU/Linux, with Linux 6.12.121+deb13-amd64 (recovery mode)' --class debian --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-6.12.121+deb13-amd64-recovery-885ee902-46eb-4cff-a3f3-dc5524d87d5c' {
+		load_video
+		insmod gzio
+		if [ x$grub_platform = xxen ]; then insmod xzio; insmod lzopio; fi
+		insmod part_gpt
+		insmod ext2
+		search --no-floppy --fs-uuid --set=root 885ee902-46eb-4cff-a3f3-dc5524d87d5c
+		echo	'Loading Linux 6.12.121+deb13-amd64 ...'
+		linux	/boot/vmlinuz-6.12.121+deb13-amd64 root=UUID=885ee902-46eb-4cff-a3f3-dc5524d87d5c ro single dis_ucode_ldr 
+		echo	'Loading initial ramdisk ...'
+		initrd	/boot/initrd.img-6.12.121+deb13-amd64
+	}
+	menuentry 'Debian GNU/Linux, with Linux 6.12.117+deb13-amd64' --class debian --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-6.12.117+deb13-amd64-advanced-885ee902-46eb-4cff-a3f3-dc5524d87d5c' {
+		load_video
+		insmod gzio
+		if [ x$grub_platform = xxen ]; then insmod xzio; insmod lzopio; fi
+		insmod part_gpt
+		insmod ext2
+		search --no-floppy --fs-uuid --set=root 885ee902-46eb-4cff-a3f3-dc5524d87d5c
+		echo	'Loading Linux 6.12.117+deb13-amd64 ...'
+		linux	/boot/vmlinuz-6.12.117+deb13-amd64 root=UUID=885ee902-46eb-4cff-a3f3-dc5524d87d5c ro  quiet splash
+		echo	'Loading initial ramdisk ...'
+		initrd	/boot/initrd.img-6.12.117+deb13-amd64
+	}
+	menuentry 'Debian GNU/Linux, with Linux 6.12.117+deb13-amd64 (recovery mode)' --class debian --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-6.12.117+deb13-amd64-recovery-885ee902-46eb-4cff-a3f3-dc5524d87d5c' {
+		load_video
+		insmod gzio
+		if [ x$grub_platform = xxen ]; then insmod xzio; insmod lzopio; fi
+		insmod part_gpt
+		insmod ext2
+		search --no-floppy --fs-uuid --set=root 885ee902-46eb-4cff-a3f3-dc5524d87d5c
+		echo	'Loading Linux 6.12.117+deb13-amd64 ...'
+		linux	/boot/vmlinuz-6.12.117+deb13-amd64 root=UUID=885ee902-46eb-4cff-a3f3-dc5524d87d5c ro single dis_ucode_ldr 
+		echo	'Loading initial ramdisk ...'
+		initrd	/boot/initrd.img-6.12.117+deb13-amd64
+	}
+}
+
+### END /etc/grub.d/10_linux ###
+
+### BEGIN /etc/grub.d/20_linux_xen ###
+
+### END /etc/grub.d/20_linux_xen ###
+
+### BEGIN /etc/grub.d/25_bli ###
+if [ "$grub_platform" = "efi" ]; then
+  insmod bli
+fi
+### END /etc/grub.d/25_bli ###
+
+### BEGIN /etc/grub.d/30_os-prober ###
+menuentry 'Windows Boot Manager (on /dev/nvme0n1p1)' --class windows --class os $menuentry_id_option 'osprober-efi-784B-321A' {
+	insmod part_gpt
+	insmod fat
+	search --no-floppy --fs-uuid --set=root 784B-321A
+	chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+}
+### END /etc/grub.d/30_os-prober ###
+
+### BEGIN /etc/grub.d/30_uefi-firmware ###
+if [ "$grub_platform" = "efi" ]; then
+	fwsetup --is-supported
+	if [ "$?" = 0 ]; then
+		menuentry 'UEFI Firmware Settings' $menuentry_id_option 'uefi-firmware' {
+			fwsetup
+		}
+	fi
+fi
+### END /etc/grub.d/30_uefi-firmware ###
+
+### BEGIN /etc/grub.d/35_fwupd ###
+### END /etc/grub.d/35_fwupd ###
+
+### BEGIN /etc/grub.d/40_custom ###
+# This file provides an easy way to add custom menu entries.  Simply type the
+# menu entries you want to add after this comment.  Be careful not to change
+# the 'exec tail' line above.
+menuentry 'Debian GNU/Linux (Easy Anti Cheat Shit)' --class debian --class gnu-linux --class gnu --class os {
+    load_video
+    insmod gzio
+    insmod part_gpt
+    insmod ext2
+    search --no-floppy --fs-uuid --set=root 885ee902-46eb-4cff-a3f3-dc5524d87d5c
+    echo    'Loading Linux 6.12.121+deb13-amd64 (EAC Mode)...'
+    linux   /boot/vmlinuz-6.12.121+deb13-amd64 root=UUID=885ee902-46eb-4cff-a3f3-dc5524d87d5c ro quiet splash lockdown=integrity amd_iommu=on intel_iommu=on iommu.passthrough=0 sysctl.kernel.kexec_load_disabled=1
+    echo    'Loading initial ramdisk ...'
+    initrd  /boot/initrd.img-6.12.121+deb13-amd64
+}
+### END /etc/grub.d/40_custom ###
+
+### BEGIN /etc/grub.d/41_custom ###
+if [ -f  ${config_directory}/custom.cfg ]; then
+  source ${config_directory}/custom.cfg
+elif [ -z "${config_directory}" -a -f  $prefix/custom.cfg ]; then
+  source $prefix/custom.cfg
+fi
+### END /etc/grub.d/41_custom ###
+```
+
+`cat /proc/cmdline`
+```
+BOOT_IMAGE=/boot/vmlinuz-6.12.121+deb13-amd64 root=UUID=885ee902-46eb-4cff-a3f3-dc5524d87d5c ro quiet splash lockdown=integrity amd_iommu=on intel_iommu=on iommu.passthrough=0 sysctl.kernel.kexec_load_disabled=1
 ```
 
 ---
