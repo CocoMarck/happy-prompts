@@ -1,6 +1,5 @@
 #!/bin/bash
-# Script para generar un prompt para obtener configuraciones para fortnite.
-# Dependencias: bash, coreutils, util-linux(lscpu), grep, gawk, kmod(lsmod/modinfo), gettext(envsubst), fastfetch, sudo, dmidecode, mokutil, dkms, sbsigntools(sbverify), efibootmgr, tpm2-tools
+# Script para generar un prompt para solucionar errores con audio
 
 set -euo pipefail
 
